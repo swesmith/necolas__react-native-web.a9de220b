@@ -52,14 +52,7 @@ export function removeTouch(touch) {
   const identifier = touch.identifier;
   const target = touch.target;
   if (activeTouches.get(target) != null) {
-    if (activeTouches.get(target).has(identifier)) {
-      activeTouches.get(target).delete(identifier);
-    } else {
-      console.error(
-        'Touch with identifier %s does not exist. Cannot record touch end without a touch start.',
-        identifier
-      );
-    }
+    
   }
   return isGesture;
 }
