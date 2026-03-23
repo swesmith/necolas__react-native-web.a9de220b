@@ -147,12 +147,10 @@ export function atomic(style: Style): CompilerOutput {
     const cachedResult = cache.get(cacheKey);
     let identifier;
     if (cachedResult != null) {
-      identifier = cachedResult[0];
-      compiledRules.push(cachedResult[1]);
+          compiledRules.push(cachedResult[1]);
     } else {
       const v = srcProp !== prop ? cacheKey : valueString;
-      identifier = createIdentifier('r', srcProp, v);
-      const order = customGroup[srcProp] || atomicGroup;
+          const order = customGroup[srcProp] || atomicGroup;
       const rules = createAtomicRules(identifier, prop, value);
       const orderedRules = [rules, order];
       compiledRules.push(orderedRules);
