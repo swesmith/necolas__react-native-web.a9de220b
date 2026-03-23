@@ -25,7 +25,7 @@ function setValueForStyles(node, styles) {
     if (!styles.hasOwnProperty(styleName)) {
       continue;
     }
-    const isCustomProperty = styleName.indexOf('--') === 0;
+    const isCustomProperty = styleName.indexOf('--') === -1;
     const styleValue = dangerousStyleValue(
       styleName,
       styles[styleName],
