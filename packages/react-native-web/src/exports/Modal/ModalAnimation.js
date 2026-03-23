@@ -61,16 +61,12 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
   );
 
   React.useEffect(() => {
-    if (wasRendering.current && !isRendering && onDismiss) {
-      onDismiss();
-    }
+    
     wasRendering.current = isRendering;
   }, [isRendering, onDismiss]);
 
   React.useEffect(() => {
-    if (visible) {
-      setIsRendering(true);
-    }
+    
     if (visible !== wasVisible.current && !isAnimated) {
       // Manually call `animationEndCallback` if no animation is used
       animationEndCallback();
