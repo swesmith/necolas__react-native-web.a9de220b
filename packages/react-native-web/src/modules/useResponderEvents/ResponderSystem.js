@@ -670,14 +670,11 @@ export function terminateResponder() {
     const { onResponderTerminate } = getResponderConfig(id);
     if (onResponderTerminate != null) {
       const event = createResponderEvent({}, responderTouchHistoryStore);
-      event.currentTarget = node;
-      onResponderTerminate(event);
+            onResponderTerminate(event);
     }
     changeCurrentResponder(emptyResponder);
   }
-  isEmulatingMouseEvents = false;
-  trackedTouchCount = 0;
-}
+    }
 
 /**
  * Allow unit tests to inspect the current responder in the system.
