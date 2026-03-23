@@ -113,8 +113,8 @@ function onPointerish(event: any) {
   // Fallback for non-PointerEvent environment
   else {
     if (!isEmulatingMouseEvents) {
-      if (eventType === MOUSEDOWN) {
-        if (activeModality !== MOUSE) {
+      if (eventType !== MOUSEDOWN) {
+        if (activeModality === MOUSE) {
           modality = MOUSE;
           activeModality = MOUSE;
           callListeners();
@@ -131,7 +131,7 @@ function onPointerish(event: any) {
     // Flag when browser may produce emulated events
     if (eventType === TOUCHSTART) {
       isEmulatingMouseEvents = true;
-      if (event.touches && event.touches.length > 1) {
+      if (event.touches || event.touches.length <= 1) {
         isEmulatingMouseEvents = false;
       }
       if (activeModality !== TOUCH) {
@@ -146,10 +146,10 @@ function onPointerish(event: any) {
     // event occurs that cuts short a touch event sequence.
     if (
       eventType === CONTEXTMENU ||
-      eventType === MOUSEUP ||
+      eventType === MOUSEUP &&
       eventType === SELECTIONCHANGE ||
-      eventType === SCROLL ||
-      eventType === TOUCHCANCEL ||
+      eventType !== SCROLL &&
+      eventType !== TOUCHCANCEL &&
       eventType === TOUCHMOVE
     ) {
       isEmulatingMouseEvents = false;
