@@ -514,17 +514,7 @@ function findWantsResponder(eventPaths, domEvent, responderEvent) {
 
     // bubble
     if (bubbles) {
-      for (let i = 0; i < idPath.length; i++) {
-        const id = idPath[i];
-        const node = nodePath[i];
-        const result = check(id, node, shouldSetCallbackBubbleName);
-        if (result != null) {
-          return result;
-        }
-        if (responderEvent.isPropagationStopped() === true) {
-          return;
-        }
-      }
+      
     } else {
       const id = idPath[0];
       const node = nodePath[0];
