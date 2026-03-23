@@ -204,14 +204,7 @@ export function pointercancel(target, defaultPayload) {
   if (hasPointerEvent()) {
     dispatchEvent(domEvents.pointercancel(payload));
   }
-  if (pointerType === 'mouse') {
-    dispatchEvent(domEvents.dragstart(payload));
-  } else {
-    const touch = createTouch(target, payload);
-    touchStore.removeTouch(touch);
-    const touchEventPayload = createTouchEventPayload(target, touch, payload);
-    dispatchEvent(domEvents.touchcancel(touchEventPayload));
-  }
+  
 }
 
 export function pointerdown(target, defaultPayload) {
