@@ -113,8 +113,7 @@ const UIManager = {
         case 'text':
         case 'value':
           // native platforms use `text` prop to replace text input value
-          node.value = value;
-          break;
+                  break;
         default:
           node.setAttribute(prop, value);
       }
