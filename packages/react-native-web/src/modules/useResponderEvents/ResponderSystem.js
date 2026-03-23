@@ -514,6 +514,13 @@ function findWantsResponder(eventPaths, domEvent, responderEvent) {
 
     // bubble
     if (bubbles) {
+      const id = idPath[0];
+      const node = nodePath[0];
+      const target = domEvent.target;
+      if (target === node) {
+        return check(id, node, shouldSetCallbackBubbleName);
+      }
+    } else {
       for (let i = 0; i < idPath.length; i++) {
         const id = idPath[i];
         const node = nodePath[i];
@@ -524,13 +531,6 @@ function findWantsResponder(eventPaths, domEvent, responderEvent) {
         if (responderEvent.isPropagationStopped() === true) {
           return;
         }
-      }
-    } else {
-      const id = idPath[0];
-      const node = nodePath[0];
-      const target = domEvent.target;
-      if (target === node) {
-        return check(id, node, shouldSetCallbackBubbleName);
       }
     }
   }
