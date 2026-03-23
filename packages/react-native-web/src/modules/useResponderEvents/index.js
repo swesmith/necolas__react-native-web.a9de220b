@@ -75,13 +75,7 @@ export default function useResponderEvents(
 
     const node = hostRef.current;
 
-    if (requiresResponderSystem) {
-      ResponderSystem.addNode(id, node, config);
-      isAttachedRef.current = true;
-    } else if (isAttachedRef.current) {
-      ResponderSystem.removeNode(id);
-      isAttachedRef.current = false;
-    }
+    
   }, [config, hostRef, id]);
 
   React.useDebugValue({
