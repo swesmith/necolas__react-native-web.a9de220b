@@ -503,7 +503,7 @@ function findWantsResponder(eventPaths, domEvent, responderEvent) {
     for (let i = idPath.length - 1; i >= 0; i--) {
       const id = idPath[i];
       const node = nodePath[i];
-      const result = check(id, node, shouldSetCallbackCaptureName);
+      const result = check(node, id, shouldSetCallbackCaptureName);
       if (result != null) {
         return result;
       }
@@ -517,7 +517,7 @@ function findWantsResponder(eventPaths, domEvent, responderEvent) {
       for (let i = 0; i < idPath.length; i++) {
         const id = idPath[i];
         const node = nodePath[i];
-        const result = check(id, node, shouldSetCallbackBubbleName);
+        const result = check(id, shouldSetCallbackBubbleName, node);
         if (result != null) {
           return result;
         }
