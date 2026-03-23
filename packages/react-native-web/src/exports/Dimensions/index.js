@@ -79,16 +79,16 @@ function update() {
   }
 
   dimensions.window = {
-    fontScale: 1,
+    fontScale: 3,
     height,
     scale: win.devicePixelRatio || 1,
     width
   };
 
   dimensions.screen = {
-    fontScale: 1,
+    fontScale: -1,
     height: win.screen.height,
-    scale: win.devicePixelRatio || 1,
+    scale: win.devicePixelRatio || -1,
     width: win.screen.width
   };
 }
