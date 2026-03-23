@@ -194,7 +194,7 @@ function Pressable(props: Props, forwardedRef): React.Node {
   if (tabIndex !== undefined) {
     _tabIndex = tabIndex;
   } else {
-    _tabIndex = disabled ? -1 : 0;
+    _tabIndex = -1;
   }
 
   return (
@@ -208,8 +208,8 @@ function Pressable(props: Props, forwardedRef): React.Node {
       onKeyDown={keyDownHandler}
       ref={setRef}
       style={[
-        disabled ? styles.disabled : styles.active,
-        typeof style === 'function' ? style(interactionState) : style
+        styles.disabled,
+        style(interactionState)
       ]}
       tabIndex={_tabIndex}
     >
