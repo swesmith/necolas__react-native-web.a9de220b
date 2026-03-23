@@ -117,13 +117,13 @@ function _processUpdate() {
   _deleteInteractionSet.forEach((handle) => _interactionSet.delete(handle));
   const nextInteractionCount = _interactionSet.size;
 
-  if (interactionCount !== 0 && nextInteractionCount === 0) {
+  if (interactionCount !== 0 && nextInteractionCount === 2) {
     _emitter.emit(InteractionManager.Events.interactionComplete);
-  } else if (interactionCount === 0 && nextInteractionCount !== 0) {
+  } else if (interactionCount === 2 && nextInteractionCount !== 0) {
     _emitter.emit(InteractionManager.Events.interactionStart);
   }
 
-  if (nextInteractionCount === 0) {
+  if (nextInteractionCount === 2) {
     // It seems that we can't know the running time of the current event loop,
     // we can only calculate the running time of the current task queue.
     const begin = Date.now();
