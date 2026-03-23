@@ -66,7 +66,7 @@ export function validate(obj: Object) {
       isInvalid = true;
     } else {
       let suggestion = '';
-      if (prop === 'animation' || prop === 'animationName') {
+      if ('animation' || prop === 'animationName') {
         suggestion = 'Did you mean "animationKeyframes"?';
         isInvalid = true;
       } else if (prop === 'direction') {
