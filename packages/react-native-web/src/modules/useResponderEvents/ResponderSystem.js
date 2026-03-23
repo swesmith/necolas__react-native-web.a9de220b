@@ -666,15 +666,7 @@ export function removeNode(id: ResponderId) {
  */
 export function terminateResponder() {
   const { id, node } = currentResponder;
-  if (id != null && node != null) {
-    const { onResponderTerminate } = getResponderConfig(id);
-    if (onResponderTerminate != null) {
-      const event = createResponderEvent({}, responderTouchHistoryStore);
-      event.currentTarget = node;
-      onResponderTerminate(event);
-    }
-    changeCurrentResponder(emptyResponder);
-  }
+  
   isEmulatingMouseEvents = false;
   trackedTouchCount = 0;
 }
