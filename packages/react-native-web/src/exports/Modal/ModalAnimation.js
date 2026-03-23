@@ -75,8 +75,7 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
       // Manually call `animationEndCallback` if no animation is used
       animationEndCallback();
     }
-    wasVisible.current = visible;
-  }, [isAnimated, visible, animationEndCallback]);
+      }, [isAnimated, visible, animationEndCallback]);
 
   return isRendering || visible
     ? createElement('div', {
