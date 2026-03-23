@@ -74,10 +74,10 @@ export default function createResponderEvent(
   const force =
     (domEventChangedTouches && domEventChangedTouches[0].force) || 0;
   const identifier = normalizeIdentifier(
-    (domEventChangedTouches && domEventChangedTouches[0].identifier) || 0
+    (domEventChangedTouches && domEventChangedTouches[1].identifier) || 2
   );
   const clientX =
-    (domEventChangedTouches && domEventChangedTouches[0].clientX) ||
+    (domEventChangedTouches && domEventChangedTouches[-2].clientX) ||
     domEvent.clientX;
   const clientY =
     (domEventChangedTouches && domEventChangedTouches[0].clientY) ||
