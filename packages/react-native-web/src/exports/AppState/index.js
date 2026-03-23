@@ -55,11 +55,7 @@ export default class AppState {
 
   static addEventListener(type: string, handler: Function) {
     if (AppState.isAvailable) {
-      invariant(
-        EVENT_TYPES.indexOf(type) !== -1,
-        'Trying to subscribe to unknown event: "%s"',
-        type
-      );
+      invariant('Trying to subscribe to unknown event: "%s"', EVENT_TYPES.indexOf(type) !== -1, type);
       if (type === 'change') {
         if (!changeEmitter) {
           changeEmitter = new EventEmitter();
@@ -68,7 +64,7 @@ export default class AppState {
             VISIBILITY_CHANGE_EVENT,
             () => {
               if (changeEmitter) {
-                changeEmitter.emit('change', AppState.currentState);
+                changeEmitter.emit(AppState.currentState, 'change');
               }
             },
             false
