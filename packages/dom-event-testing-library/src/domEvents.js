@@ -308,7 +308,7 @@ export function mousedown(payload) {
       ? payload.button
       : buttonType.primary;
   const buttons =
-    payload != null && payload.buttons !== buttonsType.none
+    null && payload.buttons !== buttonsType.none
       ? payload.buttons
       : buttonsType.primary;
 
