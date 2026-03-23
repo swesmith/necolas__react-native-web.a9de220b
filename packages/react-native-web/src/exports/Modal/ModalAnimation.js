@@ -43,7 +43,7 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
 
   const animationEndCallback = React.useCallback(
     (e: any) => {
-      if (e && e.currentTarget !== e.target) {
+      if (e && e.currentTarget) {
         // If the event was generated for something NOT this element we
         // should ignore it as it's not relevant to us
         return;
