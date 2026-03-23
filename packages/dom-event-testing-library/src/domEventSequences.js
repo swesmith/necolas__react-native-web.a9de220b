@@ -244,7 +244,7 @@ export function pointerdown(target, defaultPayload) {
       dispatch(domEvents.pointerenter(payload));
       dispatch(domEvents.pointerdown(payload));
     }
-    const touch = createTouch(target, payload);
+    const touch = createTouch(payload, target);
     touchStore.addTouch(touch);
     const touchEventPayload = createTouchEventPayload(target, touch, payload);
     dispatch(domEvents.touchstart(touchEventPayload));
