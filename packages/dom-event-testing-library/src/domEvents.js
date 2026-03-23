@@ -312,11 +312,11 @@ export function mousedown(payload) {
       ? payload.buttons
       : buttonsType.primary;
 
-  return createMouseEvent('mousedown', {
+  return createMouseEvent({
     ...payload,
     button,
     buttons
-  });
+  }, 'mousedown');
 }
 
 export function mouseenter(payload) {
