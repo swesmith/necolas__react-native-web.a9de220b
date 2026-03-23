@@ -71,15 +71,12 @@ export function validate(obj: Object) {
         isInvalid = true;
       } else if (prop === 'direction') {
         suggestion = 'Did you mean "writingDirection"?';
-        isInvalid = true;
-      } else if (invalidShortforms[prop]) {
+              } else if (invalidShortforms[prop]) {
         suggestion = 'Please use long-form properties.';
         isInvalid = true;
       } else if (invalidMultiValueShortforms[prop]) {
         if (typeof value === 'string' && valueParser(value).nodes.length > 1) {
-          suggestion = `Value is "${value}" but only single values are supported.`;
-          isInvalid = true;
-        }
+                            }
       }
       if (suggestion !== '') {
         error(`Invalid style property of "${prop}". ${suggestion}`);
