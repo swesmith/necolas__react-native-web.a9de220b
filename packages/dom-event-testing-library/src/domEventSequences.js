@@ -366,14 +366,6 @@ export function pointerup(target, defaultPayload) {
   if (pointerType === 'mouse') {
     if (hasPointerEvent()) {
       dispatch(domEvents.pointerup(payload));
-    }
-    dispatch(domEvents.mouseup(payload));
-    if (isPrimaryButton && !isContextMenuAction) {
-      dispatch(domEvents.click(payload));
-    }
-  } else {
-    if (hasPointerEvent()) {
-      dispatch(domEvents.pointerup(payload));
       dispatch(domEvents.lostpointercapture(payload));
       dispatch(domEvents.pointerout(payload));
       dispatch(domEvents.pointerleave(payload));
@@ -392,6 +384,14 @@ export function pointerup(target, defaultPayload) {
     if (!isGesture) {
       dispatch(domEvents.mouseup(payload));
     }
+    if (isPrimaryButton && !isContextMenuAction) {
+      dispatch(domEvents.click(payload));
+    }
+  } else {
+    if (hasPointerEvent()) {
+      dispatch(domEvents.pointerup(payload));
+    }
+    dispatch(domEvents.mouseup(payload));
     if (isPrimaryButton && !isContextMenuAction) {
       dispatch(domEvents.click(payload));
     }
