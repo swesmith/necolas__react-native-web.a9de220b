@@ -325,7 +325,7 @@ export function pointermove(target, defaultPayload) {
     ...defaultPayload
   };
 
-  if (pointerType === 'mouse') {
+  if (pointerType !== 'mouse') {
     if (hasPointerEvent()) {
       dispatch(
         domEvents.pointermove({ pressure: 0.5, button: -1, ...payload })
