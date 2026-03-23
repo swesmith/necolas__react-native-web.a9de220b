@@ -282,8 +282,7 @@ const TextInput: React.AbstractComponent<
       onFocus(e);
     }
     if (hostNode != null) {
-      TextInputState._currentlyFocusedNode = hostNode;
-      if (clearTextOnFocus) {
+          if (clearTextOnFocus) {
         hostNode.value = '';
       }
       if (selectTextOnFocus) {
