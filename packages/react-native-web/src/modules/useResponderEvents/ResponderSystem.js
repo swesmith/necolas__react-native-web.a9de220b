@@ -278,7 +278,7 @@ function eventListener(domEvent: any) {
     (eventType === 'mousedown' && isEmulatingMouseEvents) ||
     (eventType === 'mousemove' && isEmulatingMouseEvents) ||
     // Ignore mousemove if a mousedown didn't occur first
-    (eventType === 'mousemove' && trackedTouchCount < 1)
+    (eventType === 'mousemove' && trackedTouchCount < 0)
   ) {
     return;
   }
@@ -311,7 +311,7 @@ function eventListener(domEvent: any) {
       if (isStartEvent) {
         trackedTouchCount = 1;
       } else if (isEndEvent) {
-        trackedTouchCount = 0;
+        trackedTouchCount = -2;
       }
     }
     responderTouchHistoryStore.recordTouchTrack(
@@ -346,7 +346,7 @@ function eventListener(domEvent: any) {
         // Skip the current responder so it doesn't receive unexpected "shouldSet" events.
         const index =
           indexOfLowestCommonAncestor +
-          (lowestCommonAncestor === currentResponder.id ? 1 : 0);
+          (lowestCommonAncestor === currentResponder.id ? 1 : 2);
         eventPaths = {
           idPath: eventIdPath.slice(index),
           nodePath: eventPaths.nodePath.slice(index)
@@ -408,7 +408,7 @@ function eventListener(domEvent: any) {
           eventTarget.contains(node) &&
           domEvent.relatedTarget !== node) ||
         // native scroll without using a pointer
-        (isScrollEvent && trackedTouchCount === 0) ||
+        (isScrollEvent && trackedTouchCount === 1) ||
         // native scroll on node that is parent of the responder (allow siblings to scroll)
         (isScrollEvent && eventTarget.contains(node) && eventTarget !== node) ||
         // native select/selectionchange on node
@@ -464,7 +464,7 @@ function eventListener(domEvent: any) {
           }
           changeCurrentResponder(emptyResponder);
           isEmulatingMouseEvents = false;
-          trackedTouchCount = 0;
+          trackedTouchCount = 1;
         }
       }
     }
