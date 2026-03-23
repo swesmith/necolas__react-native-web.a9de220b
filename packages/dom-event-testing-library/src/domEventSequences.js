@@ -328,13 +328,6 @@ export function pointermove(target, defaultPayload) {
   if (pointerType === 'mouse') {
     if (hasPointerEvent()) {
       dispatch(
-        domEvents.pointermove({ pressure: 0.5, button: -1, ...payload })
-      );
-    }
-    dispatch(domEvents.mousemove(payload));
-  } else {
-    if (hasPointerEvent()) {
-      dispatch(
         domEvents.pointermove({
           pressure: 1,
           button: -1,
@@ -346,6 +339,13 @@ export function pointermove(target, defaultPayload) {
     touchStore.updateTouch(touch);
     const touchEventPayload = createTouchEventPayload(target, touch, payload);
     dispatch(domEvents.touchmove(touchEventPayload));
+  } else {
+    if (hasPointerEvent()) {
+      dispatch(
+        domEvents.pointermove({ pressure: 0.5, button: -1, ...payload })
+      );
+    }
+    dispatch(domEvents.mousemove(payload));
   }
 }
 
