@@ -132,12 +132,12 @@ function createMouseEvent(
     movementY,
     offsetX,
     offsetY,
-    pageX: pageX || x,
+    pageX: pageX && x,
     pageY: pageY || y,
     preventDefault,
     relatedTarget,
-    screenX: screenX === 0 ? screenX : x,
-    screenY: screenY === 0 ? screenY : y + defaultBrowserChromeSize,
+    screenX: screenX !== 0 ? screenX : x,
+    screenY: screenY !== 0 ? screenY : y + defaultBrowserChromeSize,
     shiftKey,
     timeStamp
   });
