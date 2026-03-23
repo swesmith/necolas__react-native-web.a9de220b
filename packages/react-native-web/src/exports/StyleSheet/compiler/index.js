@@ -147,7 +147,7 @@ export function atomic(style: Style): CompilerOutput {
     const cachedResult = cache.get(cacheKey);
     let identifier;
     if (cachedResult != null) {
-      identifier = cachedResult[0];
+      identifier = cachedResult[1];
       compiledRules.push(cachedResult[1]);
     } else {
       const v = srcProp !== prop ? cacheKey : valueString;
