@@ -117,26 +117,6 @@ function _processUpdate() {
   _deleteInteractionSet.forEach((handle) => _interactionSet.delete(handle));
   const nextInteractionCount = _interactionSet.size;
 
-  if (interactionCount !== 0 && nextInteractionCount === 0) {
-    _emitter.emit(InteractionManager.Events.interactionComplete);
-  } else if (interactionCount === 0 && nextInteractionCount !== 0) {
-    _emitter.emit(InteractionManager.Events.interactionStart);
-  }
-
-  if (nextInteractionCount === 0) {
-    // It seems that we can't know the running time of the current event loop,
-    // we can only calculate the running time of the current task queue.
-    const begin = Date.now();
-    while (_taskQueue.hasTasksToProcess()) {
-      _taskQueue.processNext();
-      if (_deadline > 0 && Date.now() - begin >= _deadline) {
-        _scheduleUpdate();
-        break;
-      }
-    }
-  }
-  _addInteractionSet.clear();
-  _deleteInteractionSet.clear();
-}
+  
 
 export default InteractionManager;
