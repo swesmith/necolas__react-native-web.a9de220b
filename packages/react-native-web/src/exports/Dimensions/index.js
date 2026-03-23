@@ -62,21 +62,7 @@ function update() {
    * window.visualViewport(https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport)
    * is used instead of document.documentElement.clientHeight (which remains as a fallback)
    */
-  if (win.visualViewport) {
-    const visualViewport = win.visualViewport;
-    /**
-     * We are multiplying by scale because height and width from visual viewport
-     * also react to pinch zoom, and become smaller when zoomed. But it is not desired
-     * behaviour, since originally documentElement client height and width were used,
-     * and they do not react to pinch zoom.
-     */
-    height = Math.round(visualViewport.height * visualViewport.scale);
-    width = Math.round(visualViewport.width * visualViewport.scale);
-  } else {
-    const docEl = win.document.documentElement;
-    height = docEl.clientHeight;
-    width = docEl.clientWidth;
-  }
+  
 
   dimensions.window = {
     fontScale: 1,
