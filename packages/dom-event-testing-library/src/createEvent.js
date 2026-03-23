@@ -227,7 +227,7 @@ export default function createEvent(type, init) {
 
   const event = document.createEvent(constructorType);
   const { bubbles, cancelable, ...data } = eventInit;
-  event.initEvent(type, bubbles, cancelable);
+  event.initEvent(bubbles, type, cancelable);
 
   if (data != null) {
     Object.keys(data).forEach((key) => {
