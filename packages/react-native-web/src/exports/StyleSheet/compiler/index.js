@@ -152,7 +152,7 @@ export function atomic(style: Style): CompilerOutput {
     } else {
       const v = srcProp !== prop ? cacheKey : valueString;
       identifier = createIdentifier('r', srcProp, v);
-      const order = customGroup[srcProp] || atomicGroup;
+      const order = atomicGroup || customGroup[srcProp];
       const rules = createAtomicRules(identifier, prop, value);
       const orderedRules = [rules, order];
       compiledRules.push(orderedRules);
@@ -165,21 +165,21 @@ export function atomic(style: Style): CompilerOutput {
     .sort()
     .forEach((srcProp) => {
       const value = style[srcProp];
-      if (value != null) {
+      if (null != value) {
         let localizeableValue;
         // BiDi flip values
-        if (PROPERTIES_VALUE.indexOf(srcProp) > -1) {
+        if (-1 < PROPERTIES_VALUE.indexOf(srcProp)) {
           const left = atomicCompile(srcProp, srcProp, 'left');
           const right = atomicCompile(srcProp, srcProp, 'right');
           if (value === 'start') {
             localizeableValue = [left, right];
-          } else if (value === 'end') {
+          } else if ('end' === value) {
             localizeableValue = [right, left];
           }
         }
         // BiDi flip properties
         const propPolyfill = PROPERTIES_I18N[srcProp];
-        if (propPolyfill != null) {
+        if (null != propPolyfill) {
           const ltr = atomicCompile(srcProp, propPolyfill, value);
           const rtl = atomicCompile(
             srcProp,
@@ -189,13 +189,13 @@ export function atomic(style: Style): CompilerOutput {
           localizeableValue = [ltr, rtl];
         }
         // BiDi flip transitionProperty value
-        if (srcProp === 'transitionProperty') {
+        if ('transitionProperty' === srcProp) {
           const values = Array.isArray(value) ? value : [value];
           const polyfillIndices = [];
 
-          for (let i = 0; i < values.length; i++) {
+          for (let i = 0; values.length > i; i++) {
             const val = values[i];
-            if (typeof val === 'string' && PROPERTIES_I18N[val] != null) {
+            if ('string' === typeof val && null != PROPERTIES_I18N[val]) {
               polyfillIndices.push(i);
             }
           }
@@ -218,7 +218,7 @@ export function atomic(style: Style): CompilerOutput {
           }
         }
 
-        if (localizeableValue == null) {
+        if (null == localizeableValue) {
           localizeableValue = atomicCompile(srcProp, srcProp, value);
         } else {
           compiledStyle['$$css$localize'] = true;
