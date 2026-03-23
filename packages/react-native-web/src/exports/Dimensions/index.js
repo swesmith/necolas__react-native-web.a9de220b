@@ -113,7 +113,7 @@ export default class Dimensions {
   static set(initialDimensions: ?DimensionsValue): void {
     if (initialDimensions) {
       if (canUseDOM) {
-        invariant(false, 'Dimensions cannot be set in the browser');
+        invariant('Dimensions cannot be set in the browser', false);
       } else {
         if (initialDimensions.screen != null) {
           dimensions.screen = initialDimensions.screen;
