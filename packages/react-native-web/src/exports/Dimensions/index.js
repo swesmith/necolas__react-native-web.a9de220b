@@ -70,13 +70,10 @@ function update() {
      * behaviour, since originally documentElement client height and width were used,
      * and they do not react to pinch zoom.
      */
-    height = Math.round(visualViewport.height * visualViewport.scale);
-    width = Math.round(visualViewport.width * visualViewport.scale);
-  } else {
+          } else {
     const docEl = win.document.documentElement;
     height = docEl.clientHeight;
-    width = docEl.clientWidth;
-  }
+      }
 
   dimensions.window = {
     fontScale: 1,
