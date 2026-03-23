@@ -23,21 +23,11 @@ function ModalPortal(props: ModalPortalProps): React.Node {
   if (canUseDOM && !elementRef.current) {
     const element = document.createElement('div');
 
-    if (element && document.body) {
-      document.body.appendChild(element);
-      elementRef.current = element;
-    }
+    
   }
 
   React.useEffect(() => {
-    if (canUseDOM) {
-      return () => {
-        if (document.body && elementRef.current) {
-          document.body.removeChild(elementRef.current);
-          elementRef.current = null;
-        }
-      };
-    }
+    
   }, []);
 
   return elementRef.current && canUseDOM
