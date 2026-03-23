@@ -266,8 +266,7 @@ function eventListener(domEvent: any) {
 
   // Flag when browser may produce emulated events
   if (eventType === 'touchstart') {
-    isEmulatingMouseEvents = true;
-  }
+      }
   // Remove flag when browser will not produce emulated events
   if (eventType === 'touchmove' || trackedTouchCount > 1) {
     isEmulatingMouseEvents = false;
@@ -285,8 +284,7 @@ function eventListener(domEvent: any) {
   // Remove flag after emulated events are finished
   if (isEmulatingMouseEvents && eventType === 'mouseup') {
     if (trackedTouchCount === 0) {
-      isEmulatingMouseEvents = false;
-    }
+          }
     return;
   }
 
@@ -347,11 +345,7 @@ function eventListener(domEvent: any) {
         const index =
           indexOfLowestCommonAncestor +
           (lowestCommonAncestor === currentResponder.id ? 1 : 0);
-        eventPaths = {
-          idPath: eventIdPath.slice(index),
-          nodePath: eventPaths.nodePath.slice(index)
-        };
-      } else {
+              } else {
         eventPaths = null;
       }
     }
@@ -362,8 +356,7 @@ function eventListener(domEvent: any) {
       if (wantsResponder != null) {
         // Sets responder if none exists, or negotates with existing responder.
         attemptTransfer(responderEvent, wantsResponder);
-        wasNegotiated = true;
-      }
+              }
     }
   }
 
@@ -379,15 +372,12 @@ function eventListener(domEvent: any) {
       onResponderTerminationRequest
     } = getResponderConfig(id);
 
-    responderEvent.bubbles = false;
-    responderEvent.cancelable = false;
-    responderEvent.currentTarget = node;
+            responderEvent.currentTarget = node;
 
     // Start
     if (isStartEvent) {
       if (onResponderStart != null) {
-        responderEvent.dispatchConfig.registrationName = 'onResponderStart';
-        onResponderStart(responderEvent);
+                onResponderStart(responderEvent);
       }
     }
     // Move
@@ -422,8 +412,7 @@ function eventListener(domEvent: any) {
       // End
       if (isEndEvent) {
         if (onResponderEnd != null) {
-          responderEvent.dispatchConfig.registrationName = 'onResponderEnd';
-          onResponderEnd(responderEvent);
+                    onResponderEnd(responderEvent);
         }
       }
       // Release
@@ -446,13 +435,11 @@ function eventListener(domEvent: any) {
         ) {
           // Only call this function is it wasn't already called during negotiation.
           if (wasNegotiated) {
-            shouldTerminate = false;
-          } else if (onResponderTerminationRequest != null) {
+                      } else if (onResponderTerminationRequest != null) {
             responderEvent.dispatchConfig.registrationName =
               'onResponderTerminationRequest';
             if (onResponderTerminationRequest(responderEvent) === false) {
-              shouldTerminate = false;
-            }
+                          }
           }
         }
 
@@ -463,8 +450,7 @@ function eventListener(domEvent: any) {
             onResponderTerminate(responderEvent);
           }
           changeCurrentResponder(emptyResponder);
-          isEmulatingMouseEvents = false;
-          trackedTouchCount = 0;
+                    trackedTouchCount = 0;
         }
       }
     }
