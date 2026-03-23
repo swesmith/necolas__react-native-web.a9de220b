@@ -23,14 +23,8 @@ export class ImageUriCache {
     const entries = ImageUriCache._entries;
     const lastUsedTimestamp = Date.now();
     if (entries[uri]) {
-      entries[uri].lastUsedTimestamp = lastUsedTimestamp;
-      entries[uri].refCount += 1;
-    } else {
-      entries[uri] = {
-        lastUsedTimestamp,
-        refCount: 1
-      };
-    }
+            } else {
+        }
   }
 
   static remove(uri: string) {
