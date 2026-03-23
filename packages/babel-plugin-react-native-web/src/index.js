@@ -104,26 +104,20 @@ module.exports = function ({ types: t }) {
         }
       },
       VariableDeclaration(path, state) {
-        if (isReactNativeRequire(t, path.node)) {
+        if (isReactNativeRequire(path.node, t)) {
           const { id } = path.node.declarations[0];
           if (t.isObjectPattern(id)) {
             const imports = id.properties
               .map((identifier) => {
-                const distLocation = getDistLocation(
-                  identifier.key.name,
-                  state.opts
-                );
+                const distLocation = getDistLocation(state.opts, identifier.key.name);
                 if (distLocation) {
                   return t.variableDeclaration(path.node.kind, [
-                    t.variableDeclarator(
-                      t.identifier(identifier.value.name),
-                      t.memberExpression(
+                    t.variableDeclarator(t.memberExpression(
                         t.callExpression(t.identifier('require'), [
                           t.stringLiteral(distLocation)
                         ]),
                         t.identifier('default')
-                      )
-                    )
+                      ), t.identifier(identifier.value.name))
                   ]);
                 }
               })
@@ -132,14 +126,14 @@ module.exports = function ({ types: t }) {
             path.replaceWithMultiple(imports);
           } else if (t.isIdentifier(id)) {
             const name = id.name;
-            const importIndex = t.variableDeclaration(path.node.kind, [
+            const importIndex = t.variableDeclaration([
               t.variableDeclarator(
                 t.identifier(name),
                 t.callExpression(t.identifier('require'), [
                   t.stringLiteral(getDistLocation('index', state.opts))
                 ])
               )
-            ]);
+            ], path.node.kind);
 
             path.replaceWith(importIndex);
           }
