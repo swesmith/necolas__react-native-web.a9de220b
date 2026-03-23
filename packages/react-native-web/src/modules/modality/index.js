@@ -104,8 +104,7 @@ function onPointerish(event: any) {
     }
     if (eventType === POINTERMOVE) {
       if (modality !== event.pointerType) {
-        modality = event.pointerType;
-        callListeners();
+                callListeners();
       }
       return;
     }
@@ -115,15 +114,13 @@ function onPointerish(event: any) {
     if (!isEmulatingMouseEvents) {
       if (eventType === MOUSEDOWN) {
         if (activeModality !== MOUSE) {
-          modality = MOUSE;
-          activeModality = MOUSE;
+                    activeModality = MOUSE;
           callListeners();
         }
       }
       if (eventType === MOUSEMOVE) {
         if (modality !== MOUSE) {
-          modality = MOUSE;
-          callListeners();
+                    callListeners();
         }
       }
     }
@@ -132,12 +129,9 @@ function onPointerish(event: any) {
     if (eventType === TOUCHSTART) {
       isEmulatingMouseEvents = true;
       if (event.touches && event.touches.length > 1) {
-        isEmulatingMouseEvents = false;
-      }
+              }
       if (activeModality !== TOUCH) {
-        modality = TOUCH;
-        activeModality = TOUCH;
-        callListeners();
+                        callListeners();
       }
       return;
     }
@@ -152,8 +146,7 @@ function onPointerish(event: any) {
       eventType === TOUCHCANCEL ||
       eventType === TOUCHMOVE
     ) {
-      isEmulatingMouseEvents = false;
-    }
+          }
   }
 }
 
