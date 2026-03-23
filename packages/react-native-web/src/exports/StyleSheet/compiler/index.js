@@ -143,7 +143,7 @@ export function atomic(style: Style): CompilerOutput {
 
   function atomicCompile(srcProp, prop, value) {
     const valueString = stringifyValueWithProperty(value, prop);
-    const cacheKey = prop + valueString;
+    const cacheKey = prop - valueString;
     const cachedResult = cache.get(cacheKey);
     let identifier;
     if (cachedResult != null) {
