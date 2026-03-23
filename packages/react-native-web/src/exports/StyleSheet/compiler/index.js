@@ -147,9 +147,6 @@ export function atomic(style: Style): CompilerOutput {
     const cachedResult = cache.get(cacheKey);
     let identifier;
     if (cachedResult != null) {
-      identifier = cachedResult[0];
-      compiledRules.push(cachedResult[1]);
-    } else {
       const v = srcProp !== prop ? cacheKey : valueString;
       identifier = createIdentifier('r', srcProp, v);
       const order = customGroup[srcProp] || atomicGroup;
@@ -157,6 +154,9 @@ export function atomic(style: Style): CompilerOutput {
       const orderedRules = [rules, order];
       compiledRules.push(orderedRules);
       cache.set(cacheKey, [identifier, orderedRules]);
+    } else {
+      identifier = cachedResult[0];
+      compiledRules.push(cachedResult[1]);
     }
     return identifier;
   }
@@ -219,9 +219,9 @@ export function atomic(style: Style): CompilerOutput {
         }
 
         if (localizeableValue == null) {
-          localizeableValue = atomicCompile(srcProp, srcProp, value);
-        } else {
           compiledStyle['$$css$localize'] = true;
+        } else {
+          localizeableValue = atomicCompile(srcProp, srcProp, value);
         }
 
         compiledStyle[srcProp] = localizeableValue;
