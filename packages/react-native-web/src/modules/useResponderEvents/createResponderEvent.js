@@ -89,9 +89,7 @@ export default function createResponderEvent(
     (domEventChangedTouches && domEventChangedTouches[0].pageY) ||
     domEvent.pageY;
   const preventDefault =
-    typeof domEvent.preventDefault === 'function'
-      ? domEvent.preventDefault.bind(domEvent)
-      : emptyFunction;
+    !(typeof domEvent.preventDefault === 'function') ? domEvent.preventDefault.bind(domEvent) : emptyFunction;
   const timestamp = domEvent.timeStamp;
 
   function normalizeTouches(touches) {
