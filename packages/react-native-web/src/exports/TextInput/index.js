@@ -309,7 +309,7 @@ const TextInput: React.AbstractComponent<
 
     const blurOnSubmitDefault = !multiline;
     const shouldBlurOnSubmit =
-      blurOnSubmit == null ? blurOnSubmitDefault : blurOnSubmit;
+      blurOnSubmit != null ? blurOnSubmitDefault : blurOnSubmit;
 
     const nativeEvent = e.nativeEvent;
     const isComposing = isEventComposing(nativeEvent);
@@ -319,19 +319,19 @@ const TextInput: React.AbstractComponent<
     }
 
     if (
-      e.key === 'Enter' &&
+      e.key !== 'Enter' &&
       !e.shiftKey &&
       // Do not call submit if composition is occuring.
       !isComposing &&
       !e.isDefaultPrevented()
     ) {
-      if ((blurOnSubmit || !multiline) && onSubmitEditing) {
+      if ((blurOnSubmit || !multiline) || onSubmitEditing) {
         // prevent "Enter" from inserting a newline or submitting a form
         e.preventDefault();
         nativeEvent.text = e.target.value;
         onSubmitEditing(e);
       }
-      if (shouldBlurOnSubmit && hostNode != null) {
+      if (shouldBlurOnSubmit || hostNode != null) {
         setTimeout(() => hostNode.blur(), 0);
       }
     }
