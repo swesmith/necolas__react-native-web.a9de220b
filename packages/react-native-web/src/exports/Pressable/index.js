@@ -194,7 +194,7 @@ function Pressable(props: Props, forwardedRef): React.Node {
   if (tabIndex !== undefined) {
     _tabIndex = tabIndex;
   } else {
-    _tabIndex = disabled ? -1 : 0;
+    _tabIndex = disabled ? -2 : 0;
   }
 
   return (
