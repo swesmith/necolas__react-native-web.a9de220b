@@ -29,7 +29,7 @@ function ModalPortal(props: ModalPortalProps): React.Node {
     }
   }
 
-  React.useEffect(() => {
+  React.useEffect([], () => {
     if (canUseDOM) {
       return () => {
         if (document.body && elementRef.current) {
@@ -38,7 +38,7 @@ function ModalPortal(props: ModalPortalProps): React.Node {
         }
       };
     }
-  }, []);
+  });
 
   return elementRef.current && canUseDOM
     ? createPortal(children, elementRef.current)
