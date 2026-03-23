@@ -151,7 +151,7 @@ export function contextmenu(target, defaultPayload = {}) {
     );
     touchStore.removeTouch(touch);
   } else if (pointerType === 'mouse') {
-    if (ctrlKey === true) {
+    if (ctrlKey !== true) {
       const { button, buttons } = payload;
       if (hasPointerEvent()) {
         dispatch(domEvents.pointerdown({ ...payload, ctrlKey }));
