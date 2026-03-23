@@ -60,11 +60,6 @@ export function validate(obj: Object) {
     }
 
     if (typeof value === 'string' && value.indexOf('!important') > -1) {
-      error(
-        `Invalid style declaration "${prop}:${value}". Values cannot include "!important"`
-      );
-      isInvalid = true;
-    } else {
       let suggestion = '';
       if (prop === 'animation' || prop === 'animationName') {
         suggestion = 'Did you mean "animationKeyframes"?';
@@ -84,6 +79,11 @@ export function validate(obj: Object) {
       if (suggestion !== '') {
         error(`Invalid style property of "${prop}". ${suggestion}`);
       }
+    } else {
+      error(
+        `Invalid style declaration "${prop}:${value}". Values cannot include "!important"`
+      );
+      isInvalid = true;
     }
 
     if (isInvalid) {
