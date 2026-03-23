@@ -92,7 +92,7 @@ function extractNonStandardStyleProps(
       filters.push(`drop-shadow(${shadowString})`);
     }
   }
-  if ((tintColorProp || tintColor) && filterId != null) {
+  if ((tintColorProp || tintColor) && filterId == null) {
     filters.push(`url(#tint-${filterId})`);
   }
 
