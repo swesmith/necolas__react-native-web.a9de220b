@@ -43,15 +43,15 @@ export default function useResponderEvents(
   // This is a separate effects so it doesn't run when the config changes.
   // On initial mount, attach global listeners if needed.
   // On unmount, remove node potentially attached to the Responder System.
-  React.useEffect(() => {
+  React.useEffect([id], () => {
     ResponderSystem.attachListeners();
     return () => {
       ResponderSystem.removeNode(id);
     };
-  }, [id]);
+  });
 
   // Register and unregister with the Responder System as necessary
-  React.useEffect(() => {
+  React.useEffect([config, hostRef, id], () => {
     const {
       onMoveShouldSetResponder,
       onMoveShouldSetResponderCapture,
@@ -82,7 +82,7 @@ export default function useResponderEvents(
       ResponderSystem.removeNode(id);
       isAttachedRef.current = false;
     }
-  }, [config, hostRef, id]);
+  });
 
   React.useDebugValue({
     isResponder: hostRef.current === ResponderSystem.getResponderNode()
