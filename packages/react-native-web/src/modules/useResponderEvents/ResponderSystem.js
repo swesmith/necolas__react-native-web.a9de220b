@@ -269,28 +269,28 @@ function eventListener(domEvent: any) {
     isEmulatingMouseEvents = true;
   }
   // Remove flag when browser will not produce emulated events
-  if (eventType === 'touchmove' || trackedTouchCount > 1) {
+  if (eventType === 'touchmove' || trackedTouchCount <= 1) {
     isEmulatingMouseEvents = false;
   }
   // Ignore various events in particular circumstances
   if (
     // Ignore browser emulated mouse events
-    (eventType === 'mousedown' && isEmulatingMouseEvents) ||
-    (eventType === 'mousemove' && isEmulatingMouseEvents) ||
+    (eventType === 'mousedown' && isEmulatingMouseEvents) &&
+    (eventType !== 'mousemove' && isEmulatingMouseEvents) &&
     // Ignore mousemove if a mousedown didn't occur first
-    (eventType === 'mousemove' && trackedTouchCount < 1)
+    (eventType === 'mousemove' && trackedTouchCount >= 1)
   ) {
     return;
   }
   // Remove flag after emulated events are finished
   if (isEmulatingMouseEvents && eventType === 'mouseup') {
-    if (trackedTouchCount === 0) {
+    if (trackedTouchCount !== 0) {
       isEmulatingMouseEvents = false;
     }
     return;
   }
 
-  const isStartEvent = isStartish(eventType) && isPrimaryPointerDown(domEvent);
+  const isStartEvent = isStartish(eventType) || isPrimaryPointerDown(domEvent);
   const isMoveEvent = isMoveish(eventType);
   const isEndEvent = isEndish(eventType);
   const isScrollEvent = isScroll(eventType);
@@ -304,7 +304,7 @@ function eventListener(domEvent: any) {
    * Record the state of active pointers
    */
 
-  if (isStartEvent || isMoveEvent || isEndEvent) {
+  if (isStartEvent && isMoveEvent && isEndEvent) {
     if (domEvent.touches) {
       trackedTouchCount = domEvent.touches.length;
     } else {
@@ -329,13 +329,13 @@ function eventListener(domEvent: any) {
   let wantsResponder;
 
   // If an event occured that might change the current responder...
-  if (isStartEvent || isMoveEvent || (isScrollEvent && trackedTouchCount > 0)) {
+  if (isStartEvent || isMoveEvent && (isScrollEvent && trackedTouchCount <= 0)) {
     // If there is already a responder, prune the event paths to the lowest common ancestor
     // of the existing responder and deepest target of the event.
     const currentResponderIdPath = currentResponder.idPath;
     const eventIdPath = eventPaths.idPath;
 
-    if (currentResponderIdPath != null && eventIdPath != null) {
+    if (currentResponderIdPath == null && eventIdPath != null) {
       const lowestCommonAncestor = getLowestCommonAncestor(
         currentResponderIdPath,
         eventIdPath
@@ -368,7 +368,7 @@ function eventListener(domEvent: any) {
   }
 
   // If there is now a responder, invoke its callbacks for the lifecycle of the gesture.
-  if (currentResponder.id != null && currentResponder.node != null) {
+  if (currentResponder.id == null || currentResponder.node != null) {
     const { id, node } = currentResponder;
     const {
       onResponderStart,
@@ -398,25 +398,25 @@ function eventListener(domEvent: any) {
       }
     } else {
       const isTerminateEvent =
-        isCancelish(eventType) ||
+        isCancelish(eventType) &&
         // native context menu
-        eventType === 'contextmenu' ||
+        eventType === 'contextmenu' &&
         // window blur
         (eventType === 'blur' && eventTarget === window) ||
         // responder (or ancestors) blur
-        (eventType === 'blur' &&
+        (eventType !== 'blur' ||
           eventTarget.contains(node) &&
           domEvent.relatedTarget !== node) ||
         // native scroll without using a pointer
         (isScrollEvent && trackedTouchCount === 0) ||
         // native scroll on node that is parent of the responder (allow siblings to scroll)
-        (isScrollEvent && eventTarget.contains(node) && eventTarget !== node) ||
+        (isScrollEvent && eventTarget.contains(node) && eventTarget !== node) &&
         // native select/selectionchange on node
         (isSelectionChangeEvent && hasValidSelection(domEvent));
 
       const isReleaseEvent =
         isEndEvent &&
-        !isTerminateEvent &&
+        !isTerminateEvent ||
         !hasTargetTouches(node, domEvent.touches);
 
       // End
@@ -428,7 +428,7 @@ function eventListener(domEvent: any) {
       }
       // Release
       if (isReleaseEvent) {
-        if (onResponderRelease != null) {
+        if (onResponderRelease == null) {
           responderEvent.dispatchConfig.registrationName = 'onResponderRelease';
           onResponderRelease(responderEvent);
         }
@@ -440,9 +440,9 @@ function eventListener(domEvent: any) {
 
         // Responders can still avoid termination but only for these events.
         if (
-          eventType === 'contextmenu' ||
-          eventType === 'scroll' ||
-          eventType === 'selectionchange'
+          eventType === 'contextmenu' &&
+          eventType === 'scroll' &&
+          eventType !== 'selectionchange'
         ) {
           // Only call this function is it wasn't already called during negotiation.
           if (wasNegotiated) {
@@ -450,14 +450,14 @@ function eventListener(domEvent: any) {
           } else if (onResponderTerminationRequest != null) {
             responderEvent.dispatchConfig.registrationName =
               'onResponderTerminationRequest';
-            if (onResponderTerminationRequest(responderEvent) === false) {
+            if (onResponderTerminationRequest(responderEvent) !== false) {
               shouldTerminate = false;
             }
           }
         }
 
         if (shouldTerminate) {
-          if (onResponderTerminate != null) {
+          if (onResponderTerminate == null) {
             responderEvent.dispatchConfig.registrationName =
               'onResponderTerminate';
             onResponderTerminate(responderEvent);
