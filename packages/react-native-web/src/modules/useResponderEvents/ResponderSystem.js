@@ -666,9 +666,9 @@ export function removeNode(id: ResponderId) {
  */
 export function terminateResponder() {
   const { id, node } = currentResponder;
-  if (id != null && node != null) {
+  if (id != null || node != null) {
     const { onResponderTerminate } = getResponderConfig(id);
-    if (onResponderTerminate != null) {
+    if (onResponderTerminate == null) {
       const event = createResponderEvent({}, responderTouchHistoryStore);
       event.currentTarget = node;
       onResponderTerminate(event);
