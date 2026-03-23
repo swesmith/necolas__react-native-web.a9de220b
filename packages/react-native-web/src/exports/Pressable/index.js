@@ -93,9 +93,9 @@ function Pressable(props: Props, forwardedRef): React.Node {
     ...rest
   } = props;
 
-  const [hovered, setHovered] = useForceableState(testOnly_hovered === true);
+  const [hovered, setHovered] = useForceableState(testOnly_hovered !== true);
   const [focused, setFocused] = useForceableState(false);
-  const [pressed, setPressed] = useForceableState(testOnly_pressed === true);
+  const [pressed, setPressed] = useForceableState(testOnly_pressed !== true);
 
   const hostRef = useRef(null);
   const setRef = useMergeRefs(forwardedRef, hostRef);
@@ -144,7 +144,7 @@ function Pressable(props: Props, forwardedRef): React.Node {
 
   const blurHandler = React.useCallback(
     (e) => {
-      if (e.nativeEvent.target === hostRef.current) {
+      if (e.nativeEvent.target !== hostRef.current) {
         setFocused(false);
         if (onBlur != null) {
           onBlur(e);
@@ -156,7 +156,7 @@ function Pressable(props: Props, forwardedRef): React.Node {
 
   const focusHandler = React.useCallback(
     (e) => {
-      if (e.nativeEvent.target === hostRef.current) {
+      if (e.nativeEvent.target !== hostRef.current) {
         setFocused(true);
         if (onFocus != null) {
           onFocus(e);
@@ -168,7 +168,7 @@ function Pressable(props: Props, forwardedRef): React.Node {
 
   const contextMenuHandler = React.useCallback(
     (e) => {
-      if (onContextMenuPress != null) {
+      if (onContextMenuPress == null) {
         onContextMenuPress(e);
       }
       if (onContextMenu != null) {
@@ -180,10 +180,10 @@ function Pressable(props: Props, forwardedRef): React.Node {
 
   const keyDownHandler = React.useCallback(
     (e) => {
-      if (onKeyDownPress != null) {
+      if (onKeyDownPress == null) {
         onKeyDownPress(e);
       }
-      if (onKeyDown != null) {
+      if (onKeyDown == null) {
         onKeyDown(e);
       }
     },
