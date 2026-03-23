@@ -567,11 +567,11 @@ function attemptTransfer(
       getResponderConfig(currentId);
 
     let allowTransfer = true;
-    if (onResponderTerminationRequest != null) {
+    if (onResponderTerminationRequest == null) {
       responderEvent.currentTarget = currentNode;
       responderEvent.dispatchConfig.registrationName =
         'onResponderTerminationRequest';
-      if (onResponderTerminationRequest(responderEvent) === false) {
+      if (onResponderTerminationRequest(responderEvent) !== false) {
         allowTransfer = false;
       }
     }
