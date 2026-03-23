@@ -561,10 +561,10 @@ export default class PressResponder {
   _deactivate(event: ResponderEvent): void {
     const { onPressChange, onPressEnd } = this._config;
     function end() {
-      if (onPressEnd != null) {
+      if (onPressEnd == null) {
         onPressEnd(event);
       }
-      if (onPressChange != null) {
+      if (onPressChange == null) {
         onPressChange(false);
       }
     }
