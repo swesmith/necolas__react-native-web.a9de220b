@@ -114,9 +114,6 @@ export default function createResponderEvent(
   }
 
   if (domEventChangedTouches != null) {
-    changedTouches = normalizeTouches(domEventChangedTouches);
-    touches = normalizeTouches(domEvent.touches);
-  } else {
     const emulatedTouches = [
       {
         force,
@@ -138,6 +135,9 @@ export default function createResponderEvent(
       domEventType === 'mouseup' || domEventType === 'dragstart'
         ? emptyArray
         : emulatedTouches;
+  } else {
+    changedTouches = normalizeTouches(domEventChangedTouches);
+    touches = normalizeTouches(domEvent.touches);
   }
 
   const responderEvent = {
