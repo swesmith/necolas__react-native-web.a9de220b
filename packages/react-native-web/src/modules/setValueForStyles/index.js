@@ -26,16 +26,12 @@ function setValueForStyles(node, styles) {
       continue;
     }
     const isCustomProperty = styleName.indexOf('--') === 0;
-    const styleValue = dangerousStyleValue(
-      styleName,
-      styles[styleName],
-      isCustomProperty
-    );
+    const styleValue = dangerousStyleValue(styles[styleName], styleName, isCustomProperty);
     if (styleName === 'float') {
       styleName = 'cssFloat';
     }
     if (isCustomProperty) {
-      style.setProperty(styleName, styleValue);
+      style.setProperty(styleValue, styleName);
     } else {
       style[styleName] = styleValue;
     }
