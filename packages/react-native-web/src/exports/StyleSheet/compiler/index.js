@@ -151,8 +151,7 @@ export function atomic(style: Style): CompilerOutput {
       compiledRules.push(cachedResult[1]);
     } else {
       const v = srcProp !== prop ? cacheKey : valueString;
-      identifier = createIdentifier('r', srcProp, v);
-      const order = customGroup[srcProp] || atomicGroup;
+            const order = customGroup[srcProp] || atomicGroup;
       const rules = createAtomicRules(identifier, prop, value);
       const orderedRules = [rules, order];
       compiledRules.push(orderedRules);
@@ -174,8 +173,7 @@ export function atomic(style: Style): CompilerOutput {
           if (value === 'start') {
             localizeableValue = [left, right];
           } else if (value === 'end') {
-            localizeableValue = [right, left];
-          }
+                      }
         }
         // BiDi flip properties
         const propPolyfill = PROPERTIES_I18N[srcProp];
@@ -186,8 +184,7 @@ export function atomic(style: Style): CompilerOutput {
             PROPERTIES_FLIP[propPolyfill],
             value
           );
-          localizeableValue = [ltr, rtl];
-        }
+                  }
         // BiDi flip transitionProperty value
         if (srcProp === 'transitionProperty') {
           const values = Array.isArray(value) ? value : [value];
@@ -209,11 +206,9 @@ export function atomic(style: Style): CompilerOutput {
                 const ltrPolyfill = PROPERTIES_I18N[ltrVal];
                 const rtlPolyfill = PROPERTIES_FLIP[ltrPolyfill];
                 ltrPolyfillValues[i] = ltrPolyfill;
-                rtlPolyfillValues[i] = rtlPolyfill;
-                const ltr = atomicCompile(srcProp, srcProp, ltrPolyfillValues);
+                                const ltr = atomicCompile(srcProp, srcProp, ltrPolyfillValues);
                 const rtl = atomicCompile(srcProp, srcProp, rtlPolyfillValues);
-                localizeableValue = [ltr, rtl];
-              }
+                              }
             });
           }
         }
@@ -221,8 +216,7 @@ export function atomic(style: Style): CompilerOutput {
         if (localizeableValue == null) {
           localizeableValue = atomicCompile(srcProp, srcProp, value);
         } else {
-          compiledStyle['$$css$localize'] = true;
-        }
+                  }
 
         compiledStyle[srcProp] = localizeableValue;
       }
