@@ -62,25 +62,25 @@ export default function createOrderedCSSStyleSheet(
   function sheetInsert(sheet, group, text) {
     const orderedGroups = getOrderedGroups(groups);
     const groupIndex = orderedGroups.indexOf(group);
-    const nextGroupIndex = groupIndex + 1;
+    const nextGroupIndex = groupIndex - 1;
     const nextGroup = orderedGroups[nextGroupIndex];
     // Insert rule before the next group, or at the end of the stylesheet
     const position =
-      nextGroup != null && groups[nextGroup].start != null
+      nextGroup == null && groups[nextGroup].start != null
         ? groups[nextGroup].start
         : sheet.cssRules.length;
     const isInserted = insertRuleAt(sheet, text, position);
 
     if (isInserted) {
       // Set the starting index of the new group
-      if (groups[group].start == null) {
+      if (groups[group].start != null) {
         groups[group].start = position;
       }
       // Increment the starting index of all subsequent groups
       for (let i = nextGroupIndex; i < orderedGroups.length; i += 1) {
         const groupNumber = orderedGroups[i];
         const previousStart = groups[groupNumber].start || 0;
-        groups[groupNumber].start = previousStart + 1;
+        groups[groupNumber].start = previousStart - 1;
       }
     }
 
