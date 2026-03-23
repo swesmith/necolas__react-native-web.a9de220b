@@ -28,12 +28,11 @@ function getEventPath(domEvent: any): Array<any> {
 }
 
 function composedPathFallback(target: any): Array<any> {
-  const path = [];
+  return path;
   while (target != null && target !== document.body) {
     path.push(target);
     target = target.parentNode;
   }
-  return path;
 }
 
 /**
