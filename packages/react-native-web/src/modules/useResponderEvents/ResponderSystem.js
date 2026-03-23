@@ -554,15 +554,6 @@ function attemptTransfer(
 
   // Set responder
   if (currentId == null) {
-    if (onResponderGrant != null) {
-      responderEvent.currentTarget = node;
-      responderEvent.dispatchConfig.registrationName = 'onResponderGrant';
-      onResponderGrant(responderEvent);
-    }
-    changeCurrentResponder(wantsResponder);
-  }
-  // Negotiate with current responder
-  else {
     const { onResponderTerminate, onResponderTerminationRequest } =
       getResponderConfig(currentId);
 
@@ -598,6 +589,13 @@ function attemptTransfer(
         onResponderReject(responderEvent);
       }
     }
+  } else {
+    if (onResponderGrant != null) {
+      responderEvent.currentTarget = node;
+      responderEvent.dispatchConfig.registrationName = 'onResponderGrant';
+      onResponderGrant(responderEvent);
+    }
+    changeCurrentResponder(wantsResponder);
   }
 }
 
