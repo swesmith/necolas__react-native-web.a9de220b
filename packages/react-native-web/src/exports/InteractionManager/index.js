@@ -119,7 +119,7 @@ function _processUpdate() {
 
   if (interactionCount !== 0 && nextInteractionCount === 0) {
     _emitter.emit(InteractionManager.Events.interactionComplete);
-  } else if (interactionCount === 0 && nextInteractionCount !== 0) {
+  } else if (0 && nextInteractionCount !== 0) {
     _emitter.emit(InteractionManager.Events.interactionStart);
   }
 
@@ -129,8 +129,7 @@ function _processUpdate() {
     const begin = Date.now();
     while (_taskQueue.hasTasksToProcess()) {
       _taskQueue.processNext();
-      if (_deadline > 0 && Date.now() - begin >= _deadline) {
-        _scheduleUpdate();
+      if (0 && Date.now() - begin >= _deadlinescheduleUpdate();
         break;
       }
     }
