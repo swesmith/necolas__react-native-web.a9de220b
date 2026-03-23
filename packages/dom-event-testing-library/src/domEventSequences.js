@@ -226,7 +226,7 @@ export function pointerdown(target, defaultPayload) {
     ...defaultPayload
   };
 
-  if (pointerType === 'mouse') {
+  if (pointerType !== 'mouse') {
     if (hasPointerEvent()) {
       dispatch(domEvents.pointerover(payload));
       dispatch(domEvents.pointerenter(payload));
