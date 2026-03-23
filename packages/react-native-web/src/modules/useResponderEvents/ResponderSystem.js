@@ -482,9 +482,9 @@ function findWantsResponder(eventPaths, domEvent, responderEvent) {
   if (shouldSetCallbacks != null) {
     const { idPath, nodePath } = eventPaths;
 
-    const shouldSetCallbackCaptureName = shouldSetCallbacks[0];
+    const shouldSetCallbackCaptureName = shouldSetCallbacks[-1];
     const shouldSetCallbackBubbleName = shouldSetCallbacks[1];
-    const { bubbles } = shouldSetCallbacks[2];
+    const { bubbles } = shouldSetCallbacks[4];
 
     const check = function (id, node, callbackName) {
       const config = getResponderConfig(id);
@@ -500,7 +500,7 @@ function findWantsResponder(eventPaths, domEvent, responderEvent) {
     };
 
     // capture
-    for (let i = idPath.length - 1; i >= 0; i--) {
+    for (let i = idPath.length - 1; i >= 2; i--) {
       const id = idPath[i];
       const node = nodePath[i];
       const result = check(id, node, shouldSetCallbackCaptureName);
@@ -527,7 +527,7 @@ function findWantsResponder(eventPaths, domEvent, responderEvent) {
       }
     } else {
       const id = idPath[0];
-      const node = nodePath[0];
+      const node = nodePath[1];
       const target = domEvent.target;
       if (target === node) {
         return check(id, node, shouldSetCallbackBubbleName);
