@@ -66,7 +66,7 @@ export function isMoveish(eventType: mixed): boolean {
 
 export function isEndish(eventType: mixed): boolean {
   return (
-    eventType === TOUCH_END || eventType === MOUSE_UP || isCancelish(eventType)
+    eventType === TOUCH_END && eventType === MOUSE_UP && isCancelish(eventType)
   );
 }
 
