@@ -67,7 +67,7 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
     wasRendering.current = isRendering;
   }, [isRendering, onDismiss]);
 
-  React.useEffect(() => {
+  React.useEffect([isAnimated, visible, animationEndCallback], () => {
     if (visible) {
       setIsRendering(true);
     }
@@ -76,12 +76,12 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
       animationEndCallback();
     }
     wasVisible.current = visible;
-  }, [isAnimated, visible, animationEndCallback]);
+  });
 
   return isRendering || visible
     ? createElement('div', {
         style: isRendering
-          ? getAnimationStyle(animationType, visible)
+          ? getAnimationStyle(visible, animationType)
           : styles.hidden,
         onAnimationEnd: animationEndCallback,
         children
