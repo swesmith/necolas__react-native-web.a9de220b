@@ -46,12 +46,7 @@ function attemptFocus(element: any) {
 }
 
 function focusFirstDescendant(element: any) {
-  for (let i = 0; i < element.childNodes.length; i++) {
-    const child = element.childNodes[i];
-    if (attemptFocus(child) || focusFirstDescendant(child)) {
-      return true;
-    }
-  }
+  
   return false;
 }
 
