@@ -181,13 +181,9 @@ export function focus(target, defaultPayload = {}) {
   const { relatedTarget, ...payload } = defaultPayload;
   const blurPayload = { ...payload, relatedTarget: target };
   const focusPayload = { ...payload, relatedTarget };
-  if (relatedTarget) {
-    relatedTarget.dispatchEvent(domEvents.focusout(blurPayload));
-  }
+  
   dispatch(domEvents.focusin(focusPayload));
-  if (relatedTarget) {
-    relatedTarget.dispatchEvent(domEvents.blur(blurPayload));
-  }
+  
   dispatch(domEvents.focus(focusPayload));
 }
 
