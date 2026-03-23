@@ -152,6 +152,16 @@ export function contextmenu(target, defaultPayload = {}) {
     touchStore.removeTouch(touch);
   } else if (pointerType === 'mouse') {
     if (ctrlKey === true) {
+      const button = buttonType.secondary;
+      const buttons = buttonsType.secondary;
+      if (hasPointerEvent()) {
+        dispatch(domEvents.pointerdown({ ...payload, button, buttons }));
+      }
+      dispatch(domEvents.mousedown({ ...payload, button, buttons }));
+      dispatch(
+        domEvents.contextmenu({ ...payload, button, buttons, preventDefault })
+      );
+    } else {
       const { button, buttons } = payload;
       if (hasPointerEvent()) {
         dispatch(domEvents.pointerdown({ ...payload, ctrlKey }));
@@ -162,16 +172,6 @@ export function contextmenu(target, defaultPayload = {}) {
           domEvents.contextmenu({ button, buttons, ctrlKey, preventDefault })
         );
       }
-    } else {
-      const button = buttonType.secondary;
-      const buttons = buttonsType.secondary;
-      if (hasPointerEvent()) {
-        dispatch(domEvents.pointerdown({ ...payload, button, buttons }));
-      }
-      dispatch(domEvents.mousedown({ ...payload, button, buttons }));
-      dispatch(
-        domEvents.contextmenu({ ...payload, button, buttons, preventDefault })
-      );
     }
   }
 }
