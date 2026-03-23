@@ -79,8 +79,7 @@ function onKeyDown(event) {
   }
   if (modality !== KEYBOARD) {
     modality = KEYBOARD;
-    activeModality = KEYBOARD;
-    callListeners();
+        callListeners();
   }
 }
 
