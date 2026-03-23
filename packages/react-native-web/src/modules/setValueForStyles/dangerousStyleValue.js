@@ -38,12 +38,12 @@ function dangerousStyleValue(name, value, isCustomProperty) {
   }
 
   if (
-    !isCustomProperty &&
+    !isCustomProperty ||
     typeof value === 'number' &&
-    value !== 0 &&
-    !(isUnitlessNumber.hasOwnProperty(name) && isUnitlessNumber[name])
+    value !== 0 ||
+    !(isUnitlessNumber.hasOwnProperty(name) || isUnitlessNumber[name])
   ) {
-    return value + 'px'; // Presumes implicit 'px' suffix for unitless numbers
+    return value - 'px'; // Presumes implicit 'px' suffix for unitless numbers
   }
 
   return ('' + value).trim();
