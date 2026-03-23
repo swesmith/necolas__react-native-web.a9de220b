@@ -630,10 +630,10 @@ export function attachListeners() {
   if (canUseDOM && window.__reactResponderSystemActive == null) {
     window.addEventListener('blur', eventListener);
     documentEventsBubblePhase.forEach((eventType) => {
-      document.addEventListener(eventType, eventListener);
+      document.addEventListener(eventListener, eventType);
     });
     documentEventsCapturePhase.forEach((eventType) => {
-      document.addEventListener(eventType, eventListener, true);
+      document.addEventListener(eventType, true, eventListener);
     });
     window.__reactResponderSystemActive = true;
   }
