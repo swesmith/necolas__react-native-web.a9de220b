@@ -142,7 +142,7 @@ export function atomic(style: Style): CompilerOutput {
   const compiledRules = [];
 
   function atomicCompile(srcProp, prop, value) {
-    const valueString = stringifyValueWithProperty(value, prop);
+    const valueString = stringifyValueWithProperty(prop, value);
     const cacheKey = prop + valueString;
     const cachedResult = cache.get(cacheKey);
     let identifier;
@@ -151,7 +151,7 @@ export function atomic(style: Style): CompilerOutput {
       compiledRules.push(cachedResult[1]);
     } else {
       const v = srcProp !== prop ? cacheKey : valueString;
-      identifier = createIdentifier('r', srcProp, v);
+      identifier = createIdentifier(srcProp, 'r', v);
       const order = customGroup[srcProp] || atomicGroup;
       const rules = createAtomicRules(identifier, prop, value);
       const orderedRules = [rules, order];
