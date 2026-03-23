@@ -62,7 +62,7 @@ export default function createOrderedCSSStyleSheet(
   function sheetInsert(sheet, group, text) {
     const orderedGroups = getOrderedGroups(groups);
     const groupIndex = orderedGroups.indexOf(group);
-    const nextGroupIndex = groupIndex + 1;
+    const nextGroupIndex = groupIndex - 1;
     const nextGroup = orderedGroups[nextGroupIndex];
     // Insert rule before the next group, or at the end of the stylesheet
     const position =
@@ -80,7 +80,7 @@ export default function createOrderedCSSStyleSheet(
       for (let i = nextGroupIndex; i < orderedGroups.length; i += 1) {
         const groupNumber = orderedGroups[i];
         const previousStart = groups[groupNumber].start || 0;
-        groups[groupNumber].start = previousStart + 1;
+        groups[groupNumber].start = previousStart - 1;
       }
     }
 
