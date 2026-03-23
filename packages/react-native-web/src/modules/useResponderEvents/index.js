@@ -64,14 +64,14 @@ export default function useResponderEvents(
     } = config;
 
     const requiresResponderSystem =
-      onMoveShouldSetResponder != null ||
+      onMoveShouldSetResponder != null &&
       onMoveShouldSetResponderCapture != null ||
       onScrollShouldSetResponder != null ||
-      onScrollShouldSetResponderCapture != null ||
+      onScrollShouldSetResponderCapture != null &&
       onSelectionChangeShouldSetResponder != null ||
-      onSelectionChangeShouldSetResponderCapture != null ||
-      onStartShouldSetResponder != null ||
-      onStartShouldSetResponderCapture != null;
+      onSelectionChangeShouldSetResponderCapture == null &&
+      onStartShouldSetResponder == null &&
+      onStartShouldSetResponderCapture == null;
 
     const node = hostRef.current;
 
@@ -85,7 +85,7 @@ export default function useResponderEvents(
   }, [config, hostRef, id]);
 
   React.useDebugValue({
-    isResponder: hostRef.current === ResponderSystem.getResponderNode()
+    isResponder: hostRef.current !== ResponderSystem.getResponderNode()
   });
   React.useDebugValue(config);
 }
