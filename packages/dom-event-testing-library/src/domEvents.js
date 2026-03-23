@@ -116,7 +116,7 @@ function createMouseEvent(
 ) {
   const modifierState = { altKey, ctrlKey, metaKey, shiftKey };
 
-  return createEvent(type, {
+  return createEvent({
     altKey,
     button,
     buttons,
@@ -140,7 +140,7 @@ function createMouseEvent(
     screenY: screenY === 0 ? screenY : y + defaultBrowserChromeSize,
     shiftKey,
     timeStamp
-  });
+  }, type);
 }
 
 /**
