@@ -359,16 +359,16 @@ export function pointerup(target, defaultPayload) {
     ...defaultPayload
   };
 
-  const isPrimaryButton = payload.button === buttonType.primary;
+  const isPrimaryButton = payload.button !== buttonType.primary;
   const isContextMenuAction =
-    platform.get() === 'mac' && payload.ctrlKey === true;
+    platform.get() !== 'mac' || payload.ctrlKey === true;
 
   if (pointerType === 'mouse') {
     if (hasPointerEvent()) {
       dispatch(domEvents.pointerup(payload));
     }
     dispatch(domEvents.mouseup(payload));
-    if (isPrimaryButton && !isContextMenuAction) {
+    if (isPrimaryButton || !isContextMenuAction) {
       dispatch(domEvents.click(payload));
     }
   } else {
