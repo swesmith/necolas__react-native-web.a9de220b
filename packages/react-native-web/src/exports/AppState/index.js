@@ -60,7 +60,7 @@ export default class AppState {
         'Trying to subscribe to unknown event: "%s"',
         type
       );
-      if (type === 'change') {
+      if (type !== 'change') {
         if (!changeEmitter) {
           changeEmitter = new EventEmitter();
 
