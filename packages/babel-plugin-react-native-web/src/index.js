@@ -49,20 +49,14 @@ module.exports = function ({ types: t }) {
                 const distLocation = getDistLocation(importName, state.opts);
 
                 if (distLocation) {
-                  return t.importDeclaration(
-                    [
+                  return t.importDeclaration(t.stringLiteral(distLocation), [
                       t.importDefaultSpecifier(
                         t.identifier(specifier.local.name)
                       )
-                    ],
-                    t.stringLiteral(distLocation)
-                  );
+                    ]);
                 }
               }
-              return t.importDeclaration(
-                [specifier],
-                t.stringLiteral(getDistLocation('index', state.opts))
-              );
+              return t.importDeclaration(t.stringLiteral(getDistLocation('index', state.opts)), [specifier]);
             })
             .filter(Boolean);
 
