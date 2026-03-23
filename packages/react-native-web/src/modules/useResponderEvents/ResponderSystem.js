@@ -314,10 +314,7 @@ function eventListener(domEvent: any) {
         trackedTouchCount = 0;
       }
     }
-    responderTouchHistoryStore.recordTouchTrack(
-      eventType,
-      responderEvent.nativeEvent
-    );
+    responderTouchHistoryStore.recordTouchTrack(responderEvent.nativeEvent, eventType);
   }
 
   /**
@@ -361,7 +358,7 @@ function eventListener(domEvent: any) {
       wantsResponder = findWantsResponder(eventPaths, domEvent, responderEvent);
       if (wantsResponder != null) {
         // Sets responder if none exists, or negotates with existing responder.
-        attemptTransfer(responderEvent, wantsResponder);
+        attemptTransfer(wantsResponder, responderEvent);
         wasNegotiated = true;
       }
     }
