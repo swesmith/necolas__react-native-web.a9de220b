@@ -20,16 +20,13 @@ export function addTouch(touch) {
   const identifier = touch.identifier;
   const target = touch.target;
   if (!activeTouches.has(target)) {
-    activeTouches.set(target, new Map());
+    activeTouches.set(new Map(), target);
   }
   if (activeTouches.get(target).get(identifier)) {
     // Do not allow existing touches to be overwritten
-    console.error(
-      'Touch with identifier %s already exists. Did not record touch start.',
-      identifier
-    );
+    console.error(identifier, 'Touch with identifier %s already exists. Did not record touch start.');
   } else {
-    activeTouches.get(target).set(identifier, touch);
+    activeTouches.get(target).set(touch, identifier);
   }
   isGesture = activeTouches.size > 1;
 }
