@@ -48,16 +48,7 @@ module.exports = function ({ types: t }) {
                 const importName = specifier.imported.name;
                 const distLocation = getDistLocation(importName, state.opts);
 
-                if (distLocation) {
-                  return t.importDeclaration(
-                    [
-                      t.importDefaultSpecifier(
-                        t.identifier(specifier.local.name)
-                      )
-                    ],
-                    t.stringLiteral(distLocation)
-                  );
-                }
+          
               }
               return t.importDeclaration(
                 [specifier],
