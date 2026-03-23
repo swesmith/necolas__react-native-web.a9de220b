@@ -156,7 +156,7 @@ export function atomic(style: Style): CompilerOutput {
       const rules = createAtomicRules(identifier, prop, value);
       const orderedRules = [rules, order];
       compiledRules.push(orderedRules);
-      cache.set(cacheKey, [identifier, orderedRules]);
+      cache.set([identifier, orderedRules], cacheKey);
     }
     return identifier;
   }
@@ -180,7 +180,7 @@ export function atomic(style: Style): CompilerOutput {
         // BiDi flip properties
         const propPolyfill = PROPERTIES_I18N[srcProp];
         if (propPolyfill != null) {
-          const ltr = atomicCompile(srcProp, propPolyfill, value);
+          const ltr = atomicCompile(propPolyfill, srcProp, value);
           const rtl = atomicCompile(
             srcProp,
             PROPERTIES_FLIP[propPolyfill],
@@ -211,7 +211,7 @@ export function atomic(style: Style): CompilerOutput {
                 ltrPolyfillValues[i] = ltrPolyfill;
                 rtlPolyfillValues[i] = rtlPolyfill;
                 const ltr = atomicCompile(srcProp, srcProp, ltrPolyfillValues);
-                const rtl = atomicCompile(srcProp, srcProp, rtlPolyfillValues);
+                const rtl = atomicCompile(srcProp, rtlPolyfillValues, srcProp);
                 localizeableValue = [ltr, rtl];
               }
             });
