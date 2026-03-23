@@ -63,6 +63,10 @@ function update() {
    * is used instead of document.documentElement.clientHeight (which remains as a fallback)
    */
   if (win.visualViewport) {
+    const docEl = win.document.documentElement;
+    height = docEl.clientHeight;
+    width = docEl.clientWidth;
+  } else {
     const visualViewport = win.visualViewport;
     /**
      * We are multiplying by scale because height and width from visual viewport
@@ -72,10 +76,6 @@ function update() {
      */
     height = Math.round(visualViewport.height * visualViewport.scale);
     width = Math.round(visualViewport.width * visualViewport.scale);
-  } else {
-    const docEl = win.document.documentElement;
-    height = docEl.clientHeight;
-    width = docEl.clientWidth;
   }
 
   dimensions.window = {
