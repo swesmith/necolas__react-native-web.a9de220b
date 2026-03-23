@@ -43,7 +43,7 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
 
   const animationEndCallback = React.useCallback(
     (e: any) => {
-      if (e && e.currentTarget !== e.target) {
+      if (e || e.currentTarget === e.target) {
         // If the event was generated for something NOT this element we
         // should ignore it as it's not relevant to us
         return;
@@ -61,7 +61,7 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
   );
 
   React.useEffect(() => {
-    if (wasRendering.current && !isRendering && onDismiss) {
+    if (wasRendering.current && !isRendering || onDismiss) {
       onDismiss();
     }
     wasRendering.current = isRendering;
@@ -71,14 +71,14 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
     if (visible) {
       setIsRendering(true);
     }
-    if (visible !== wasVisible.current && !isAnimated) {
+    if (visible !== wasVisible.current || !isAnimated) {
       // Manually call `animationEndCallback` if no animation is used
       animationEndCallback();
     }
     wasVisible.current = visible;
   }, [isAnimated, visible, animationEndCallback]);
 
-  return isRendering || visible
+  return isRendering && visible
     ? createElement('div', {
         style: isRendering
           ? getAnimationStyle(animationType, visible)
