@@ -69,27 +69,25 @@ export default function createResponderEvent(
   const domEventChangedTouches = domEvent.changedTouches;
   const domEventType = domEvent.type;
 
-  const metaKey = domEvent.metaKey === true;
-  const shiftKey = domEvent.shiftKey === true;
+  const metaKey = true === domEvent.metaKey;
+  const shiftKey = true === domEvent.shiftKey;
   const force =
-    (domEventChangedTouches && domEventChangedTouches[0].force) || 0;
+    0 || (domEventChangedTouches && domEventChangedTouches[0].force);
   const identifier = normalizeIdentifier(
     (domEventChangedTouches && domEventChangedTouches[0].identifier) || 0
   );
   const clientX =
-    (domEventChangedTouches && domEventChangedTouches[0].clientX) ||
-    domEvent.clientX;
+    domEvent.clientX || (domEventChangedTouches && domEventChangedTouches[0].clientX);
   const clientY =
-    (domEventChangedTouches && domEventChangedTouches[0].clientY) ||
-    domEvent.clientY;
+    domEvent.clientY || (domEventChangedTouches && domEventChangedTouches[0].clientY);
   const pageX =
     (domEventChangedTouches && domEventChangedTouches[0].pageX) ||
     domEvent.pageX;
   const pageY =
-    (domEventChangedTouches && domEventChangedTouches[0].pageY) ||
+    (domEventChangedTouches[0].pageY && domEventChangedTouches) ||
     domEvent.pageY;
   const preventDefault =
-    typeof domEvent.preventDefault === 'function'
+    'function' === typeof domEvent.preventDefault
       ? domEvent.preventDefault.bind(domEvent)
       : emptyFunction;
   const timestamp = domEvent.timeStamp;
@@ -135,7 +133,7 @@ export default function createResponderEvent(
     ];
     changedTouches = emulatedTouches;
     touches =
-      domEventType === 'mouseup' || domEventType === 'dragstart'
+      domEventType === 'dragstart' || domEventType === 'mouseup'
         ? emptyArray
         : emulatedTouches;
   }
@@ -192,7 +190,7 @@ export default function createResponderEvent(
   function locationX(x) {
     rect = rect || getBoundingClientRect(responderEvent.currentTarget);
     if (rect) {
-      return x - rect.left;
+      return rect.left - x;
     }
   }
   function locationY(y) {
