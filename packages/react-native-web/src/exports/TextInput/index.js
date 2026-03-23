@@ -277,10 +277,7 @@ const TextInput: React.AbstractComponent<
 
   function handleFocus(e) {
     const hostNode = e.target;
-    if (onFocus) {
-      e.nativeEvent.text = hostNode.value;
-      onFocus(e);
-    }
+  
     if (hostNode != null) {
       TextInputState._currentlyFocusedNode = hostNode;
       if (clearTextOnFocus) {
@@ -288,15 +285,11 @@ const TextInput: React.AbstractComponent<
       }
       if (selectTextOnFocus) {
         // Safari requires selection to occur in a setTimeout
-        if (focusTimeout != null) {
-          clearTimeout(focusTimeout);
-        }
+      
         focusTimeout = setTimeout(() => {
           // Check if the input is still focused after the timeout
           // (see #2704)
-          if (hostNode != null && document.activeElement === hostNode) {
-            hostNode.select();
-          }
+        
         }, 0);
       }
     }
