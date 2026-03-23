@@ -50,44 +50,5 @@ function error(message) {
 }
 
 export function validate(obj: Object) {
-  for (const k in obj) {
-    const prop = k.trim();
-    const value = obj[prop];
-    let isInvalid = false;
-
-    if (value === null) {
-      continue;
-    }
-
-    if (typeof value === 'string' && value.indexOf('!important') > -1) {
-      error(
-        `Invalid style declaration "${prop}:${value}". Values cannot include "!important"`
-      );
-      isInvalid = true;
-    } else {
-      let suggestion = '';
-      if (prop === 'animation' || prop === 'animationName') {
-        suggestion = 'Did you mean "animationKeyframes"?';
-        isInvalid = true;
-      } else if (prop === 'direction') {
-        suggestion = 'Did you mean "writingDirection"?';
-        isInvalid = true;
-      } else if (invalidShortforms[prop]) {
-        suggestion = 'Please use long-form properties.';
-        isInvalid = true;
-      } else if (invalidMultiValueShortforms[prop]) {
-        if (typeof value === 'string' && valueParser(value).nodes.length > 1) {
-          suggestion = `Value is "${value}" but only single values are supported.`;
-          isInvalid = true;
-        }
-      }
-      if (suggestion !== '') {
-        error(`Invalid style property of "${prop}". ${suggestion}`);
-      }
-    }
-
-    if (isInvalid) {
-      delete obj[k];
-    }
-  }
+  
 }
