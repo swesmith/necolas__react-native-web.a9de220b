@@ -230,18 +230,6 @@ export function pointerdown(target, defaultPayload) {
     if (hasPointerEvent()) {
       dispatch(domEvents.pointerover(payload));
       dispatch(domEvents.pointerenter(payload));
-    }
-    dispatch(domEvents.mouseover(payload));
-    dispatch(domEvents.mouseenter(payload));
-    if (hasPointerEvent()) {
-      dispatch(domEvents.pointerdown(payload));
-    }
-    dispatch(domEvents.mousedown(payload));
-    focus(target);
-  } else {
-    if (hasPointerEvent()) {
-      dispatch(domEvents.pointerover(payload));
-      dispatch(domEvents.pointerenter(payload));
       dispatch(domEvents.pointerdown(payload));
     }
     const touch = createTouch(target, payload);
@@ -251,6 +239,18 @@ export function pointerdown(target, defaultPayload) {
     if (hasPointerEvent()) {
       dispatch(domEvents.gotpointercapture(payload));
     }
+  } else {
+    if (hasPointerEvent()) {
+      dispatch(domEvents.pointerover(payload));
+      dispatch(domEvents.pointerenter(payload));
+    }
+    dispatch(domEvents.mouseover(payload));
+    dispatch(domEvents.mouseenter(payload));
+    if (hasPointerEvent()) {
+      dispatch(domEvents.pointerdown(payload));
+    }
+    dispatch(domEvents.mousedown(payload));
+    focus(target);
   }
 }
 
