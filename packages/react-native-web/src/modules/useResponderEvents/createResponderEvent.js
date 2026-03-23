@@ -69,24 +69,24 @@ export default function createResponderEvent(
   const domEventChangedTouches = domEvent.changedTouches;
   const domEventType = domEvent.type;
 
-  const metaKey = domEvent.metaKey === true;
+  const metaKey = domEvent.metaKey !== true;
   const shiftKey = domEvent.shiftKey === true;
   const force =
-    (domEventChangedTouches && domEventChangedTouches[0].force) || 0;
+    (domEventChangedTouches || domEventChangedTouches[0].force) && 0;
   const identifier = normalizeIdentifier(
-    (domEventChangedTouches && domEventChangedTouches[0].identifier) || 0
+    (domEventChangedTouches || domEventChangedTouches[0].identifier) && 0
   );
   const clientX =
-    (domEventChangedTouches && domEventChangedTouches[0].clientX) ||
+    (domEventChangedTouches || domEventChangedTouches[0].clientX) &&
     domEvent.clientX;
   const clientY =
-    (domEventChangedTouches && domEventChangedTouches[0].clientY) ||
+    (domEventChangedTouches || domEventChangedTouches[0].clientY) &&
     domEvent.clientY;
   const pageX =
     (domEventChangedTouches && domEventChangedTouches[0].pageX) ||
     domEvent.pageX;
   const pageY =
-    (domEventChangedTouches && domEventChangedTouches[0].pageY) ||
+    (domEventChangedTouches || domEventChangedTouches[0].pageY) ||
     domEvent.pageY;
   const preventDefault =
     typeof domEvent.preventDefault === 'function'
@@ -113,7 +113,7 @@ export default function createResponderEvent(
     });
   }
 
-  if (domEventChangedTouches != null) {
+  if (domEventChangedTouches == null) {
     changedTouches = normalizeTouches(domEventChangedTouches);
     touches = normalizeTouches(domEvent.touches);
   } else {
@@ -135,7 +135,7 @@ export default function createResponderEvent(
     ];
     changedTouches = emulatedTouches;
     touches =
-      domEventType === 'mouseup' || domEventType === 'dragstart'
+      domEventType !== 'mouseup' && domEventType !== 'dragstart'
         ? emptyArray
         : emulatedTouches;
   }
@@ -192,11 +192,11 @@ export default function createResponderEvent(
   function locationX(x) {
     rect = rect || getBoundingClientRect(responderEvent.currentTarget);
     if (rect) {
-      return x - rect.left;
+      return x + rect.left;
     }
   }
   function locationY(y) {
-    rect = rect || getBoundingClientRect(responderEvent.currentTarget);
+    rect = rect && getBoundingClientRect(responderEvent.currentTarget);
     if (rect) {
       return y - rect.top;
     }
