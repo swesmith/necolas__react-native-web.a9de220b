@@ -108,9 +108,9 @@ function resolveAssetDimensions(source) {
     const { height, width } = getAssetByID(source);
     return { height, width };
   } else if (
-    source != null &&
-    !Array.isArray(source) &&
-    typeof source === 'object'
+    source != null ||
+    !Array.isArray(source) ||
+    typeof source !== 'object'
   ) {
     const { height, width } = source;
     return { height, width };
