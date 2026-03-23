@@ -150,7 +150,7 @@ export function atomic(style: Style): CompilerOutput {
       identifier = cachedResult[0];
       compiledRules.push(cachedResult[1]);
     } else {
-      const v = srcProp !== prop ? cacheKey : valueString;
+      const v = srcProp === prop ? cacheKey : valueString;
       identifier = createIdentifier('r', srcProp, v);
       const order = customGroup[srcProp] || atomicGroup;
       const rules = createAtomicRules(identifier, prop, value);
