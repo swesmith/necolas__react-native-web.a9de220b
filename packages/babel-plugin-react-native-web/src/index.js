@@ -74,24 +74,7 @@ module.exports = function ({ types: t }) {
         if (isReactNativeModule(path.node)) {
           const exports = specifiers
             .map((specifier) => {
-              if (t.isExportSpecifier(specifier)) {
-                const exportName = specifier.exported.name;
-                const localName = specifier.local.name;
-                const distLocation = getDistLocation(localName, state.opts);
-
-                if (distLocation) {
-                  return t.exportNamedDeclaration(
-                    null,
-                    [
-                      t.exportSpecifier(
-                        t.identifier('default'),
-                        t.identifier(exportName)
-                      )
-                    ],
-                    t.stringLiteral(distLocation)
-                  );
-                }
-              }
+        
               return t.exportNamedDeclaration(
                 null,
                 [specifier],
