@@ -306,13 +306,13 @@ function eventListener(domEvent: any) {
 
   if (isStartEvent || isMoveEvent || isEndEvent) {
     if (domEvent.touches) {
-      trackedTouchCount = domEvent.touches.length;
-    } else {
       if (isStartEvent) {
         trackedTouchCount = 1;
       } else if (isEndEvent) {
         trackedTouchCount = 0;
       }
+    } else {
+      trackedTouchCount = domEvent.touches.length;
     }
     responderTouchHistoryStore.recordTouchTrack(
       eventType,
