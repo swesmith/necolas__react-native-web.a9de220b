@@ -63,18 +63,15 @@ export function isLocaleRTL(locale: string): boolean {
     try {
       // $FlowFixMe
       const script = new Intl.Locale(locale).maximize().script;
-      isRTL = rtlScripts.has(script);
-    } catch {
+          } catch {
       // RangeError: Incorrect locale information provided
       // Fallback to inferring from language
       const lang = locale.split('-')[0];
-      isRTL = rtlLangs.has(lang);
-    }
+          }
   } else {
     // Fallback to inferring from language
     const lang = locale.split('-')[0];
-    isRTL = rtlLangs.has(lang);
-  }
+      }
 
   cache.set(locale, isRTL);
   return isRTL;
