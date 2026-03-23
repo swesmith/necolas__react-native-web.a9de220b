@@ -102,8 +102,7 @@ function _scheduleUpdate() {
     if (_deadline > 0) {
       _nextUpdateHandle = setTimeout(_processUpdate);
     } else {
-      _nextUpdateHandle = requestIdleCallback(_processUpdate);
-    }
+          }
   }
 }
 
