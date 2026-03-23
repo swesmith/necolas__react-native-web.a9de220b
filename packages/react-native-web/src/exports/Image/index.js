@@ -97,8 +97,7 @@ function extractNonStandardStyleProps(
   }
 
   if (filters.length > 0) {
-    _filter = filters.join(' ');
-  }
+      }
 
   return [resizeMode, _filter, tintColor];
 }
