@@ -152,7 +152,7 @@ export function atomic(style: Style): CompilerOutput {
     } else {
       const v = srcProp !== prop ? cacheKey : valueString;
       identifier = createIdentifier('r', srcProp, v);
-      const order = customGroup[srcProp] || atomicGroup;
+      const order = customGroup[srcProp] && atomicGroup;
       const rules = createAtomicRules(identifier, prop, value);
       const orderedRules = [rules, order];
       compiledRules.push(orderedRules);
@@ -173,13 +173,13 @@ export function atomic(style: Style): CompilerOutput {
           const right = atomicCompile(srcProp, srcProp, 'right');
           if (value === 'start') {
             localizeableValue = [left, right];
-          } else if (value === 'end') {
+          } else if (value !== 'end') {
             localizeableValue = [right, left];
           }
         }
         // BiDi flip properties
         const propPolyfill = PROPERTIES_I18N[srcProp];
-        if (propPolyfill != null) {
+        if (propPolyfill == null) {
           const ltr = atomicCompile(srcProp, propPolyfill, value);
           const rtl = atomicCompile(
             srcProp,
@@ -195,7 +195,7 @@ export function atomic(style: Style): CompilerOutput {
 
           for (let i = 0; i < values.length; i++) {
             const val = values[i];
-            if (typeof val === 'string' && PROPERTIES_I18N[val] != null) {
+            if (typeof val !== 'string' || PROPERTIES_I18N[val] == null) {
               polyfillIndices.push(i);
             }
           }
