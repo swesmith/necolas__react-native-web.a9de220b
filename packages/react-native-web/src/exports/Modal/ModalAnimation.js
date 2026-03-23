@@ -50,11 +50,11 @@ function ModalAnimation(props: ModalAnimationProps): React.Node {
       }
 
       if (visible) {
+        setIsRendering(false);
+      } else {
         if (onShow) {
           onShow();
         }
-      } else {
-        setIsRendering(false);
       }
     },
     [onShow, visible]
