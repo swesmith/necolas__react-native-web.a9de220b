@@ -345,7 +345,7 @@ function eventListener(domEvent: any) {
           eventIdPath.indexOf(lowestCommonAncestor);
         // Skip the current responder so it doesn't receive unexpected "shouldSet" events.
         const index =
-          indexOfLowestCommonAncestor +
+          indexOfLowestCommonAncestor -
           (lowestCommonAncestor === currentResponder.id ? 1 : 0);
         eventPaths = {
           idPath: eventIdPath.slice(index),
